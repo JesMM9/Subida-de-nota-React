@@ -15,7 +15,7 @@ export default function MovieDetail() {
     if (isError || !movie) return <p>Error al cargar la película: {(error as Error)?.message}</p>;
 
     const backdropUrl = movie.backdrop_path 
-        ? `https://tmdb.org{movie.backdrop_path}`
+        ? `https://image.tmdb.org/t/p/w500${movie.backdrop_path}`
         : '';
 
     return (
@@ -23,17 +23,25 @@ export default function MovieDetail() {
         <Link to={-1 as any} style={{ color: '#aaa', textDecoration: 'none' }}>← Volver</Link>
         
         {backdropUrl && (
-            <div style={{ width: '100%', height: '350px', backgroundImage: `url(${backdropUrl})`, backgroundSize: 'cover', backgroundPosition: 'center', borderRadius: '8px' }} />
-        )}
+        <div style={{ 
+            width: '100%',
+            height: '400px', 
+            backgroundImage: "url('" + backdropUrl + "')", 
+            backgroundSize: 'cover', 
+            backgroundPosition: 'center', 
+            borderRadius: '12px',
+            marginBottom: '2rem'
+        }} />
+)}
 
         <div style={{ display: 'flex', gap: '2rem', flexWrap: 'wrap' }}>
             <img 
-            src={movie.poster_path ? `https://tmdb.org{movie.poster_path}` : 'https://placeholder.com'} 
+            src={movie.poster_path ? `https://image.tmdb.org/t/p/w500${movie.poster_path}` : 'https://placeholder.com'} 
             alt={movie.title} 
             style={{ borderRadius: '8px', alignSelf: 'flex-start' }} 
             />
             <div style={{ flex: 1, minWidth: '300px' }}>
-            <h1 style={{ margin: '0 0 1rem 0' }}>{movie.title}</h1>
+            <h1 style={{ margin: '0 0 1rem 0', lineHeight: '1.2', fontSize: '2.5rem' }}>{movie.title}</h1>
             <p style={{ color: '#E50914', fontWeight: 'bold' }}>⭐ {movie.vote_average.toFixed(1)} / 10</p>
             <p><strong>Fecha de estreno:</strong> {movie.release_date}</p>
             {movie.runtime && <p><strong>Duración:</strong> {movie.runtime} minutos</p>}

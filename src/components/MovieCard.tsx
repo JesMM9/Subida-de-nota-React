@@ -6,9 +6,9 @@ interface MovieCardProps {
 }
 
 export default function MovieCard({ movie }: MovieCardProps) {
-    const imageUrl = movie.poster_path 
-        ? `https://tmdb.org{movie.poster_path}`
-        : 'https://placeholder.com';
+    const imageUrl = movie.poster_path
+        ? 'https://image.tmdb.org/t/p/w500' + movie.poster_path
+        : 'placeholder.com';
 
     return (
         <div style={{ backgroundColor: '#2f2f2f', borderRadius: '8px', overflow: 'hidden', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>

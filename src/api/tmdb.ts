@@ -1,6 +1,6 @@
 import type { Movie, TMDBResponse } from '../types/tmdb';
 
-const BASE_URL = 'https://themoviedb.org';
+const BASE_URL = 'https://api.themoviedb.org/3';
 const TOKEN = import.meta.env.VITE_TMDB_API_TOKEN;
 
 const fetchFromTMDB = async <T>(endpoint: string): Promise<T> => {

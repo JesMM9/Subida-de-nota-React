@@ -1,73 +1,65 @@
-# React + TypeScript + Vite
+# Catálogo de Películas - CineQuery
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicación web para explorar y buscar películas en tiempo real consumiendo la API oficial de **The Movie Database (TMDB)**. Proyecto desarrollado en **React** con **TypeScript** utilizando las mejores prácticas de la arquitectura moderna.
 
-Currently, two official plugins are available:
+## Características Principales y Tecnologías
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+El desarrollo cumple estrictamente con los requisitos técnicos exigidos:
+*   **Estado del Servidor (Server State):** Gestión de peticiones, caché e invalidación controlada al 100% con **TanStack Query v5 (React Query)**, eliminando por completo el uso de `useEffect`.
+*   **Enrutamiento Dinámico:** Rutas estructuradas con **React Router Dom** (`/`, `/search`, y `/movie/:id`) utilizando layouts compartidos.
+*   **Formularios y Validación:** Barra de búsqueda controlada mediante **React Hook Form** y blindada con esquemas de validación estrictos de **Zod** (bloqueo y aviso visual si la búsqueda es inferior a 3 caracteres).
+*   **Tipado Estricto:** Código robusto en **TypeScript** con interfaces detalladas para las respuestas de la API, prohibiendo el uso del tipo `any`.
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Instalación y Configuración
 
-## Expanding the ESLint configuration
+Sigue estos pasos para clonar e instalar el proyecto en tu entorno local:
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 1. Clonar el repositorio (o abrir la carpeta)
+Asegúrate de situarte en la raíz del proyecto desde tu terminal:
+```bash
+cd mi-proyecto-tmdb
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 2. Instalar las dependencias
+Instala todos los paquetes necesarios del `package.json` de manera automática:
+```bash
+npm install
 ```
+
+### 3. Configurar las Variables de Entorno
+Para que la aplicación pueda conectarse con la API de TMDB, necesitas configurar tus credenciales de acceso:
+
+1. Modifica el archivo llamado `.env.example` y nómbralo como `.env.local` que se encuentra en la raíz de este proyecto.
+2. Añade en la variable `VITE_TMDB_API_TOKEN` tu token largo de acceso de lectura (Bearer Token) de TMDB:
+
+```env
+VITE_TMDB_API_TOKEN=tu_bearer_token_jwt_de_tmdb_aqui
+```
+
+---
+
+## 💻 Ejecución en Desarrollo
+
+Una vez configuradas las dependencias y las credenciales, arranca el servidor local de desarrollo ejecutando:
+
+```bash
+npm run dev
+```
+
+La consola te indicará la URL local (normalmente `http://localhost:5173`). Ábrela en tu navegador para interactuar con la aplicación.
+
+---
+
+## 📁 Estructura del Proyecto
+
+*   `src/api/` - Consultas HTTP puras y endpoints centralizados utilizando `fetch`.
+*   `src/components/` - Layouts principales de la interfaz y componentes visuales reutilizables (`MovieCard`, etc.).
+*   `src/pages/` - Vistas asociadas a las rutas de la aplicación (`Home`, `Search`, `MovieDetail`).
+*   `src/types/` - Interfaces de TypeScript para mantener el tipado estricto del servidor.
+
+---
+Desarrollado para el módulo de Optativa GS (2º DAW).
+
+Hecho por Jesús Morilla Martínez.
